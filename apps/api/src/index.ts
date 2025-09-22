@@ -1,5 +1,6 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
+import { supabase } from "./supabaseClient";
 
 const server = Fastify({ logger: true });
 
@@ -13,6 +14,12 @@ async function buildServer() {
   server.get("/health", async () => {
     return { ok: true };
   });
+
+  server.get("/supabase-test", async () => {
+  const { data, error } = await supabase.from("test_table").select("*");
+  if (error) return { error: error.message };
+  return { data };
+});
 
   return server;
 }
